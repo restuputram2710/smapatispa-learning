@@ -24,6 +24,23 @@ Data lama **tetap dipakai**: spreadsheet, akun, tugas, dan ujian tidak berubah.
 
 ---
 
+## Pembaruan v2.7 — WhatsApp & Email, arsip log, kapasitas data
+
+Tiga bagian diperbarui. Kerjakan berurutan; data lama tidak berubah.
+
+1. **Supabase** (bila aplikasi memakai Supabase): buka **SQL Editor → New query**, tempel seluruh isi `SETUP_SUPABASE.sql` v2.7, klik **Run**. Hasil yang benar: `✅ SETUP SELESAI v2.7.0 — 26 dari 26 tabel siap`. Aman diulang; tidak menghapus data.
+2. **Apps Script**: ganti isi **Kode.gs** dan **Supabase.gs** dengan versi 2.7.0 → Simpan → **Terapkan → Kelola deployment → ✏️ → Versi baru → Terapkan**. Cek: buka `URL_EXEC` di browser, harus tampil `"version":"2.7.0"`.
+3. **Frontend**: salin isi ZIP ke folder repo (pilih **Ganti**), lalu `git add .` → `git commit -m "v2.7 whatsapp email kapasitas"` → `git push`.
+
+Yang baru:
+- Layar pembuka hijau (tidak lagi biru).
+- Menu **WhatsApp & Email** (Admin): kirim pesan massal per batch 10/20/50 dengan jeda acak, antrean & riwayat (kirim ulang yang gagal), data kontak (cek nomor terdaftar WhatsApp, berhenti berlangganan, catatan), serta template isi pesan pengingat yang bisa diubah.
+- Pengingat WA & email kini lewat antrean: tombol guru tidak menunggu, pesan gagal dicoba ulang otomatis.
+- **Pengaturan → Cadangan & Log**: arsipkan log lama ke Google Drive (CSV) lalu hapus dari database; atur lama simpan log otomatis.
+- **Pengaturan → Kapasitas Data** dan baris **Kapasitas database** di Dashboard Admin: ukuran database, Google Drive, kuota harian email & panggilan server.
+
+---
+
 ## Pembaruan v2.3 — database Supabase (opsional)
 
 Versi ini menambahkan pilihan menyimpan data di **Supabase (PostgreSQL)** menggantikan Google Sheets. Frontend **tidak berubah** (tidak perlu push ke GitHub/Vercel); hanya backend yang diperbarui: tambah file **Supabase.gs**, ganti **Kode.gs v2.3.0**, lalu deploy versi baru. Tanpa langkah migrasi, aplikasi tetap memakai Google Sheets seperti biasa.

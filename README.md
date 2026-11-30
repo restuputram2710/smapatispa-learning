@@ -16,7 +16,8 @@ js/shell.js         navigasi, login, inisialisasi
 js/siswa.js         halaman siswa + mesin ujian CBT
 js/guru.js          dashboard guru, materi & tugas, bank soal, ujian, monitor, koreksi, hasil
 js/umum.js          presensi, wali kelas, agenda, laporan, akun, jadwal pelajaran, kelas eskul, import soal Word/Excel
-js/admin.js         dashboard admin, pengguna, data akademik, pengaturan
+js/admin.js         dashboard admin, pengguna, data akademik, pengaturan (termasuk Kapasitas Data & arsip log),
+                    menu WhatsApp & Email (kirim massal, antrean, kontak, template pengingat)
 js/main.js          titik mulai
 templates/          template import soal CBT (Word & Excel)
 vercel.json         aturan cache Vercel (file js/css berversi disimpan browser; config.js selalu diperiksa ulang)
